@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bank Transaction Demo</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background:#0f3b7a;
+    margin:0;
+    padding:20px;
+}
+
+.phone {
+    width:380px;
+    margin:auto;
+    background:#f5f5f5;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.header {
+    background:#0f3b7a;
+    color:white;
+    padding:15px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.card {
+    background:white;
+    margin:15px;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.row {
+    display:flex;
+    align-items:center;
+}
+
+.icon {
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#2ecc71;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:bold;
+    margin-right:10px;
+}
+
+.title {
+    font-weight:bold;
+    font-size:16px;
+}
+
+.text {
+    font-size:14px;
+    color:#333;
+    margin-top:8px;
+    line-height:1.5;
+}
+
+.time {
+    font-size:12px;
+    color:#777;
+    margin-top:10px;
+}
+
+.sample {
+    text-align:center;
+    color:red;
+    font-weight:bold;
+    font-size:12px;
+    margin-top:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+    <div class="header">Notifications</div>
+
+    <div class="card">
+        <div class="row">
+            <div class="icon">₹</div>
+            <div class="title">Transaction Alert</div>
+        </div>
+
+        <div class="text" id="msg"></div>
+        <div class="time" id="date"></div>
+        <div class="sample">SAMPLE – FOR COLLEGE PROJECT USE ONLY</div>
+    </div>
+</div>
+
+<script>
+// Auto date
+const today = new Date();
+const formattedDate = today.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+});
+
+// Transaction text
+document.getElementById("msg").innerHTML =
+"Dear Account Holder, your account ****87046 has been <b>debited by NPR 50,000.00</b> via mobile transfer. " +
+"Remarks: Fund Transfer. Available Balance: NPR 83,059.57.";
+
+document.getElementById("date").innerText =
+formattedDate + " at 6:45 PM";
+</script>
+
+</body>
+</html>
